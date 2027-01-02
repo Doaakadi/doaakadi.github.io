@@ -7414,7 +7414,7 @@ DKB.live = function (cv, o) {
       '<div class="amsg" id="amsg"></div>' +
       (owner ? '<a class="dk-pcb gold" id="aown" href="dk-owner-7f3a9c2e.html" target="_blank" rel="noopener">👑 ' + L("ownerp") + '</a>' : '') +
       '<button class="dk-pcb" id="adel" type="button">📍 ' + L("dmy") + '</button>' +
-      '<button class="dk-pcb" id="aweak" type="button">⚡ ' + (document.documentElement.lang === "ar" ? "وضع الجهاز الضعيف: " : "Weak device mode: ") + (window.__dkWeak ? (document.documentElement.lang === "ar" ? "مفعّل" : "On") : (document.documentElement.lang === "ar" ? "متوقف" : "Off")) + '</button>' +
+      '<button class="dk-pcb gold" id="aweak" type="button">' + (document.documentElement.lang === "ar" ? "وضع الأداء: " : "Performance mode: ") + (window.__dkWeak ? (document.documentElement.lang === "ar" ? "مفعّل" : "On") : (document.documentElement.lang === "ar" ? "متوقف" : "Off")) + '</button>' +
       '<div class="dk-pcrow"><button class="dk-pcb ghost" id="aout" type="button">' + L("logout") + '</button><button class="dk-pcb" id="adone" type="button">' + L("done") + '</button></div>';
     $("#dkpc", ab).appendChild(pcard.el); corners(pcard);
     function upd(av) { patchProfile({ avatar: av }).then(function () { err($("#amsg"), ""); }, function (er) { err($("#amsg"), L("avfail") + " (" + ((er && er.status) || "") + " " + ((er && er.message) || "") + ")"); }); a = av; if (pcard) pcard.setArt(cardArt(av)); refresh(); }
@@ -7428,7 +7428,7 @@ DKB.live = function (cv, o) {
       r.readAsDataURL(f);
     });
     $("#agifts").addEventListener("click", viewGifts);
-    var wkb = $("#aweak"); if (wkb) wkb.addEventListener("click", function () { var on = !window.__dkWeak, ar = document.documentElement.lang === "ar"; try { localStorage.setItem("dkWeak", on ? "1" : "0"); } catch (e) {} wkb.textContent = "⚡ " + (ar ? "جارٍ إعادة التشغيل…" : "Restarting…"); setTimeout(function () { location.reload(); }, 350); });
+    var wkb = $("#aweak"); if (wkb) wkb.addEventListener("click", function () { var on = !window.__dkWeak, ar = document.documentElement.lang === "ar"; try { localStorage.setItem("dkWeak", on ? "1" : "0"); } catch (e) {} wkb.textContent = (ar ? "جارٍ إعادة التشغيل…" : "Restarting…"); setTimeout(function () { location.reload(); }, 350); });
     $("#aout").addEventListener("click", signOut); $("#adel").addEventListener("click", function () { viewDetails(null, viewProfile); }); $("#adone").addEventListener("click", close);
     if ($("#amsgs")) $("#amsgs").addEventListener("click", function () { openMyChat(viewProfile); });
     dots(unreadNow());
