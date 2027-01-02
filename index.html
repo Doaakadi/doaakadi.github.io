@@ -2410,6 +2410,8 @@ html.dkd body #sigHost#sigHost.dk-ar .dk-h1a,html.dkd body #sigHost#sigHost.dk-a
 <style id="dk-weak-css">
 html.dkw *,html.dkw *::before,html.dkw *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation-iteration-count:1!important;animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.12s!important;scroll-behavior:auto!important;text-shadow:none!important}
 html.dkw .fav-stage .fv-gl,html.dkw .fv-sh{display:none!important}
+html.dkw .orb,html.dkw #perfumes::before,html.dkw #gifts::before,html.dkw #promise::before,html.dkw #contact::before{display:none!important}
+html.dkw *,html.dkw *::before,html.dkw *::after{will-change:auto!important;mix-blend-mode:normal!important}
 html.dkw #aweak{border-color:currentColor}
 </style></head>
 <body>
@@ -11481,13 +11483,13 @@ html.dkc #contact>.wrap{padding-top:clamp(56px,9vh,96px)!important;box-sizing:bo
   function paintBottle() {
     var host = document.getElementById("dkBottle"); if (!host || !isDesk() || !(window.__dkComputer && window.__dkComputer())) return;
     if (live || host.firstChild) { stageOf(host).classList.add("in"); return; }
-    if (window.DKB && DKB.live) {
+    if (window.DKB && DKB.live && !window.__dkWeak) {
       var cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); host.appendChild(cv);
       var L = null; try { L = DKB.live(cv, { name: "DOAA KADI", camZ: 2.7 }); } catch (e) { L = null; }
       if (L) { live = L; window.__dkHeroLive = L; requestAnimationFrame(function () { stageOf(host).classList.add("in"); }); return; }
       host.removeChild(cv);
     }
-    if (++tries < 40) { setTimeout(paintBottle, 250); return; }
+    if (!window.__dkWeak && ++tries < 40) { setTimeout(paintBottle, 250); return; }
     if (!stillUrl && window.DKB && DKB.still) stillUrl = DKB.still({ m: "p", key: 100, name: "DOAA KADI", w: 960, h: 1200, yaw: -.28, pit: .03, camZ: 2.7 });
     if (!stillUrl) return;
     var im = new Image(); im.alt = ""; im.decoding = "async"; im.draggable = false;
