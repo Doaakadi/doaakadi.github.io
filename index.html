@@ -2492,7 +2492,7 @@ html.dkw #aweak{border-color:currentColor}
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="where" id="where" aria-hidden="true"><b></b><span></span></div>
 
-<div class="ver" aria-hidden="true">V.211</div>
+<div class="ver" aria-hidden="true">V.212</div>
 
 <nav class="dots-nav" id="dotsNav" aria-label="Sections"></nav>
 
@@ -7652,7 +7652,7 @@ DKB.live = function (cv, o) {
   /* ---------- STOCK ---------- */
   function ocThumb(id, key) {
     var X = window.__dkShopX, p = X && X.find(id), u = "";
-    try { if (X && p) u = X.thumb(key ? id + "@" + key : id, p); } catch (e) {}
+    key = key || (OG_VARS[id] || [])[0]; try { if (X && p) u = X.thumb(key ? id + "@" + key : id, p); } catch (e) {}
     return u || OC_IMG[id] || "";
   }
   function ocQty(q) { return q == null ? "∞" : ogAr(q); }
